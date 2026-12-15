@@ -5,8 +5,9 @@ source "$KIT/common.sh"
 cd ~/os-lab7 || exit 1
 LOG="$HOME/os-lab7/lab7_part2_output.txt"
 
-start "LAB 7 - Task 2: ITEMS = 50, CPU usage of the busy-waiting processes"
-run "./bounded_buffer_50 > /dev/null & sleep 5; ps -eo pid,ppid,pcpu,stat,comm --sort=-pcpu | head -n 6; pkill -f bounded_buffer_50; wait"
+start "LAB 7 - Task 2: CPU usage of the busy-waiting processes (ps while bounded_buffer runs)"
+run "grep -n 'define ITEMS' bounded_buffer_50.c"
+run "./bounded_buffer > /dev/null & sleep 4; ps -eo pid,ppid,pcpu,stat,comm --sort=-pcpu | head -n 5; wait"
 
 step "LAB 7 - Task 3: consumer stops at -1 (does not need ITEMS)"
 run "./bounded_buffer_stop"
